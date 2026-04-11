@@ -1,0 +1,22 @@
+html { scroll-behavior: smooth; }
+.bubble {
+    position: absolute;
+    bottom: -360px;
+    background-color: var(--bubble-color, rgba(59, 130, 246, 0.2));
+    border-radius: 50%;
+    animation: rise var(--duration) infinite ease-in;
+    
+    /* THE BLUR EFFECT */
+    /* This uses a variable. If no variable is set, it defaults to 0px (sharp) */
+    filter: blur(var(--blur, 2px)); 
+    
+    /* Optional: Add a slight border to make blurred edges look cleaner */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 0;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    50% { opacity: 0.5; }
+    100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+}
