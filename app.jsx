@@ -55,13 +55,18 @@ const SKILLS = [
     {
         category: "Learnt",
         headingColor: "text-blue-600",
-        items: ["Python", "C Programming", "HTML5 & CSS"],
+        items: ["Python", "C Programming","C#", "HTML5 & CSS","React"],
     },
     {
         category: "Developing",
         headingColor: "text-emerald-600",
-        items: ["Blender 3D"],
+        items: ["Blender 3D",Unity],
     },
+    {
+        category:"Learning",
+        headingColor:"text-emerald-600",
+        items:["Rust"]
+    }
 ];
 
 function Navbar() {
