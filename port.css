@@ -1,0 +1,53 @@
+html { scroll-behavior: smooth; }
+.bubbly-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+.bubble-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease-out;
+}
+.bubble {
+    position: absolute;
+    bottom: -360px;
+    background-color: var(--bubble-color, rgba(59, 130, 246, 0.2));
+    border-radius: 50%;
+    animation: rise var(--duration) infinite ease-in;
+    pointer-events: auto;
+    cursor: pointer;
+
+    /* THE BLUR EFFECT */
+    /* This uses a variable. If no variable is set, it defaults to 0px (sharp) */
+    filter: blur(var(--blur, 2px));
+
+    /* Optional: Add a slight border to make blurred edges look cleaner */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    z-index: 1;
+    transition: filter 0.2s ease, border-color 0.2s ease;
+}
+.bubble:hover {
+    filter: blur(0px);
+    border-color: rgba(59, 130, 246, 0.5);
+}
+.bubble-hit {
+    border-color: rgba(37, 99, 235, 0.75);
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.35);
+}
+.bubble-pop {
+    animation: pop 0.28s ease-out forwards !important;
+    pointer-events: none;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    20% { opacity: 0.5; }
+    80% { opacity: 0.5; }
+    100% { transform: translateY(-200vh) scale(1.5); opacity: 0; }
+}
+
+@keyframes pop {
+    0% { transform: translateY(0) scale(1); opacity: 0.75; }
+    100% { transform: translateY(-20px) scale(2); opacity: 0; }
+}
