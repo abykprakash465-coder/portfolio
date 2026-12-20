@@ -60,7 +60,7 @@ const SKILLS = [
     {
         category: "Developing",
         headingColor: "text-emerald-600",
-        items: ["Blender 3D",Unity],
+        items: ["Blender 3D", "Unity"],
     },
     {
         category:"Learning",
